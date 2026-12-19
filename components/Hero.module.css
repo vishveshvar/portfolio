@@ -1,0 +1,415 @@
+.header,
+.brand,
+.header nav,
+.talk,
+.ribbon,
+.ribbon div {
+  display: flex;
+  align-items: center;
+}
+.header {
+  padding: clamp(22px, 2.3vw, 54px) var(--edge);
+  justify-content: space-between;
+  position: relative;
+  font-weight: 600;
+  font-size: clamp(16px, 1.22vw, 24px);
+  letter-spacing: -0.03em;
+}
+.brand {
+  font-size: clamp(23px, 2vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  gap: 0.25em;
+}
+.brand svg {
+  color: var(--lime);
+  font-size: 1.38em;
+  transform: rotate(13deg);
+  transition: transform 0.5s var(--ease);
+}
+.brand:hover svg {
+  transform: rotate(133deg);
+}
+.header nav {
+  gap: 3vw;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.header nav a {
+  padding: 0.7em 0;
+  position: relative;
+}
+.header nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.38em;
+  height: 2px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s var(--ease);
+}
+.header nav a:is(:hover, :focus-visible, :active)::after {
+  transform: scaleX(1);
+}
+.header nav a:is(:hover, :focus-visible, :active) {
+  color: var(--lime);
+}
+.talk svg {
+  transition: transform 0.22s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .talk:is(:hover,:focus-visible) svg {
+    transform: translate(2px,-2px);
+  }
+  .copy a:is(:hover,:focus-visible) svg {
+    transform: translateY(3px);
+  }
+}
+.talk {
+  gap: 0.85em;
+  border: 1.5px solid;
+  border-radius: 99px;
+  padding: 0.66em 1.15em;
+}
+.talk:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.talk:focus-visible {
+  outline-color: var(--lime);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(47vw, calc(100svh - 13vw - 18px), 60vw);
+  padding: 2.8vw var(--edge) 5vw;
+}
+.copy {
+  width: 59vw;
+  position: relative;
+}
+.copy h1 {
+  font-size: 0;
+}
+.copy h1 svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+}
+.copy [data-line] {
+  font-size: 168px;
+  letter-spacing: -0.078em;
+  font-weight: 900;
+  animation: lettering 0.65s var(--ease) backwards;
+  transform-box: fill-box;
+}
+.copy text:nth-child(2) {
+  animation-delay: 0.085s;
+}
+.copy h1 svg > path {
+  stroke-dasharray: 1;
+  animation: draw 0.62s 0.35s var(--ease) backwards;
+}
+.copy p {
+  font-size: clamp(18px, 2.08vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  margin: 1.5vw 0 1.9vw;
+}
+.copy a {
+  position: relative;
+  z-index: 3;
+}
+.player {
+  position: absolute;
+  bottom: -2.8vw;
+  right: 0.5vw;
+  width: min(42vw, calc(80svh - 9vw));
+  min-width: 37vw;
+  aspect-ratio: 4/5;
+  pointer-events: none;
+}
+.portrait,
+.star,
+.symbol,
+.player [data-bit] {
+  position: absolute;
+}
+.star {
+  z-index: -1;
+  width: 112%;
+  height: auto;
+  left: -6%;
+  top: 8%;
+  color: var(--pink);
+  transform: rotate(-16deg);
+  transform-origin: 50% 50%;
+}
+.symbol {
+  width: 38%;
+  left: 31%;
+  top: 59%;
+  transform: scale(0) rotate(-24deg);
+  color: var(--paper);
+}
+.portrait {
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.portrait:focus-visible {
+  outline: 3px dashed var(--lime);
+  outline-offset: -8px;
+}
+.portrait:disabled {
+  cursor: default;
+}
+@media (any-pointer: coarse) {
+  .portrait {
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  .portrait [data-sprite] {
+    pointer-events: none;
+  }
+  .player .star path {
+    transform-origin: center;
+    transition: transform 0.45s cubic-bezier(0.2, 1.55, 0.35, 1);
+  }
+  .player:has([data-pressed]) .star path {
+    transform: scale(0.94) rotate(-5deg);
+    transition-duration: 0.14s;
+  }
+}
+.portrait [data-sprite],
+.portrait img,
+.portrait canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  user-select: none;
+}
+.portrait [data-sprite] {
+  position: relative;
+}
+.portrait canvas {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.portrait [data-ready] canvas {
+  visibility: visible;
+}
+.portrait [data-ready] img {
+  visibility: hidden;
+}
+.player [data-bit] {
+  width: 2.2%;
+  aspect-ratio: 1;
+  color: var(--paper);
+  animation: pop 0.48s 0.56s var(--ease) backwards;
+}
+.player [data-bit] i {
+  display: block;
+  background: currentColor;
+  width: 100%;
+  height: 100%;
+}
+.player [data-bit]:nth-child(even) {
+  color: var(--lime);
+  width: 3%;
+}
+.player [data-bit]:nth-child(3n) i {
+  clip-path: polygon(
+    35% 0,
+    65% 0,
+    65% 35%,
+    100% 35%,
+    100% 65%,
+    65% 65%,
+    65% 100%,
+    35% 100%,
+    35% 65%,
+    0 65%,
+    0 35%,
+    35% 35%
+  );
+  scale: 2.2;
+}
+.player[data-cheer="true"] [data-bit] i {
+  animation: jump 0.6s steps(6, end);
+}
+.player[data-cheer="true"] [data-bit]:nth-child(even) i {
+  animation-delay: 0.075s;
+}
+@keyframes lettering {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 0.22em;
+  }
+  to {
+    clip-path: inset(-15%);
+    translate: 0 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop {
+  from {
+    scale: 0;
+    rotate: -55deg;
+  }
+  70% {
+    scale: 1.45;
+  }
+}
+@keyframes jump {
+  0%,
+  100% {
+    transform: none;
+  }
+  45% {
+    transform: translateY(-240%) rotate(90deg) scale(1.9);
+    color: var(--pink);
+  }
+}
+.ribbon {
+  background: var(--pink);
+  color: var(--ink);
+  width: max-content;
+  position: relative;
+  z-index: 2;
+  left: -4vw;
+  transform-origin: 54vw center;
+  transform: rotate(-2.3deg);
+  font-size: clamp(24px, 2.6vw, 68px);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+  padding: 0.53em 0;
+}
+.ribbon svg {
+  margin: 0 0.8em;
+}
+@supports (animation-timeline: view()) {
+  .ribbon div {
+    animation: slide linear both;
+    animation-timeline: view();
+  }
+  @keyframes slide {
+    to {
+      transform: translateX(-38vw);
+    }
+  }
+}
+@media (max-width: 1000px) and (min-width: 701px) {
+  .hero {
+    min-height: 58vw;
+  }
+}
+@media (max-width: 700px) {
+  .header {
+    flex-wrap: wrap;
+    font-size: 14px;
+    row-gap: 14px;
+    padding-bottom: 0;
+  }
+  .header nav {
+    order: 3;
+    width: 100%;
+    position: static;
+    transform: none;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+  .talk {
+    padding: 0.65em 1em;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 5vw var(--edge) 0;
+  }
+  .copy {
+    width: 100%;
+  }
+  /* Keep the visible foot at y=119 and expand toward the left margin. */
+  .copy [data-sculpture] {
+    transform: translate(-9px, -12px) scale(0.094, 0.112);
+  }
+  .copy [data-sculpture] circle:first-of-type {
+    stroke-width: 4;
+  }
+  .copy [data-sculpture] circle:last-of-type {
+    stroke: white;
+    stroke-width: 3;
+  }
+  .copy p {
+    font-size: 4.8vw;
+    margin: 2vw 0 3.2vw;
+  }
+  .copy a {
+    padding: 0.84em 1.25em;
+    font-size: 15px;
+    min-height: 48px;
+  }
+  .player {
+    position: relative;
+    align-self: flex-end;
+    bottom: auto;
+    right: -1vw;
+    width: clamp(53vw, calc(76svh - 50vw - 128px), 72vw);
+    margin: -2vw 0 -4vw;
+  }
+  .star {
+    width: 126%;
+    left: -14%;
+    top: 9%;
+  }
+  .player [data-bit]:nth-child(n + 7) {
+    display: none;
+  }
+  .ribbon {
+    left: -8vw;
+  }
+  .symbol {
+    left: 22%;
+    top: 54%;
+  }
+}
+@media (max-width: 700px) and (max-height: 740px) {
+  .hero {
+    padding-top: 3vw;
+  }
+  .copy p {
+    margin: 1.5vw 0 2.5vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait canvas {
+    display: none;
+  }
+  .player [data-bit] {
+    animation: none;
+  }
+}

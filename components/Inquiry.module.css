@@ -1,0 +1,494 @@
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10vw;
+  align-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  padding: var(--space) var(--edge);
+}
+
+.formCol {
+  min-width: 0;
+}
+
+.contact h2 {
+  font-size: clamp(46px, 7.5vw, 164px);
+}
+
+.contact em {
+  color: #ba166f;
+  display: inline-block;
+}
+
+.contact form {
+  margin-top: 3em;
+}
+
+.contact label {
+  display: block;
+  font-weight: 650;
+  margin: 1.2em 0;
+  font-size: clamp(16px, 1.2vw, 28px);
+}
+
+.contact :is(input:not([type="radio"]), textarea) {
+  display: block;
+  width: 100%;
+  padding: 0.55em 0.1em;
+  border-bottom: 1px solid #14141470;
+  font-weight: 450;
+  border-radius: 0;
+  resize: vertical;
+}
+
+.contact button {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact button:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.contact button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.contact form p {
+  font-size: 14px;
+  margin-top: 1em;
+}
+
+.contact fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  border: none;
+  min-width: 0;
+}
+
+.contact legend {
+  font-weight: 650;
+  margin-bottom: 0.7em;
+}
+
+.contact fieldset label {
+  margin: 0;
+  position: relative;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.contact fieldset input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contact fieldset span {
+  display: block;
+  border: 1px solid;
+  padding: 0.7em 1em;
+  border-radius: 99px;
+}
+
+.contact fieldset input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.contact fieldset input:focus-visible + span {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+
+.contact :is(input, textarea):focus {
+  border-color: var(--ink);
+  outline-offset: 2px;
+}
+
+.contact label:focus-within {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 3px;
+}
+
+.contact form a {
+  display: inline-block;
+  margin-top: 0.6em;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  flex-wrap: wrap;
+}
+
+.actions button[value="download"],
+.contact .secondaryBtn {
+  color: var(--ink);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.contact .secondaryBtn:hover {
+  color: #ba166f;
+  background: transparent;
+}
+
+.contact .resetBtn {
+  padding: 0.75em 1.3em;
+  min-height: 44px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.contact .resetBtn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Confirmation State */
+.confirmation {
+  margin-top: 2.6em;
+  padding: clamp(20px, 2.4vw, 34px);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: #fffdf5;
+  box-shadow: 6px 8px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+}
+
+.confirmTag {
+  align-self: flex-start;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  background: var(--pink);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.confirmHeading {
+  font-size: clamp(26px, 2.6vw, 48px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.confirmBody {
+  font-size: clamp(15px, 1.15vw, 20px);
+  line-height: 1.45;
+  color: rgba(20, 20, 20, 0.85);
+  max-width: 44ch;
+}
+
+.confirmEmail {
+  font-size: 14px;
+  color: rgba(20, 20, 20, 0.78);
+}
+
+.confirmEmail a {
+  text-decoration: underline;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* Ticket & Cut Holder */
+.holder {
+  position: sticky;
+  top: 10svh;
+  align-self: start;
+  margin-top: 5vw;
+  display: grid;
+  min-width: 0;
+}
+
+.ticket {
+  --notch: 1.3vw;
+  --radius: 1.6vw;
+  width: 30vw;
+  justify-self: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform: perspective(1000px) rotate(var(--rest, 7deg))
+    rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.25s var(--ease),
+    filter 0.35s;
+  filter: drop-shadow(var(--shadow, 0px) 1.8vw 2.8vw rgba(0, 0, 0, 0.18));
+  font-size: 1.55vw;
+  letter-spacing: -0.04em;
+  overflow: visible;
+}
+
+.ticket[data-locked="true"] {
+  transition: none;
+}
+
+.ticket[data-phase="cutting"],
+.ticket[data-phase="done"] {
+  filter: drop-shadow(0 1.4vw 2.2vw rgba(0, 0, 0, 0.14));
+}
+
+.contact:has(form:focus-within) .ticket[data-locked="false"] {
+  --rest: 1deg;
+}
+
+/* Layer A: Main Ticket */
+.mainWrap {
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+}
+
+.ticketMain {
+  background: var(--pink);
+  padding: 2.5vw 2.5vw 6vw;
+  border-radius: var(--radius) var(--radius) 0 0;
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image:
+    radial-gradient(
+      circle var(--notch) at 0 100%,
+      transparent 98%,
+      #000 100%
+    ),
+    radial-gradient(
+      circle var(--notch) at 100% 100%,
+      transparent 98%,
+      #000 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(
+      circle var(--notch) at 0 100%,
+      transparent 98%,
+      #000 100%
+    ),
+    radial-gradient(
+      circle var(--notch) at 100% 100%,
+      transparent 98%,
+      #000 100%
+    );
+  mask-composite: intersect;
+}
+
+.ticketMain:before {
+  content: "✳";
+  font-size: 29vw;
+  line-height: 1;
+  position: absolute;
+  right: -6vw;
+  top: 4vw;
+  opacity: 0.08;
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+
+.ticketTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7vw;
+}
+
+.ticketKind {
+  display: block;
+}
+
+.ticketName {
+  display: block;
+  font-size: 3.6vw;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  margin: 0.25em 0;
+}
+
+.ticketMeta {
+  overflow-wrap: anywhere;
+  animation: stamp 0.35s var(--ease);
+}
+
+/* Layer B: Detachable Barcode Stub */
+.stubWrap {
+  position: relative;
+  z-index: 1;
+  will-change: transform;
+}
+
+.ticketStub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--pink);
+  padding: 2vw 2.5vw 2.5vw;
+  border-radius: 0 0 var(--radius) var(--radius);
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image:
+    radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000 100%),
+    radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+.barcode {
+  display: block;
+  width: 100%;
+  height: 3vw;
+  margin-top: 1.5em;
+  background: repeating-linear-gradient(
+    90deg,
+    #141414 0 2px,
+    transparent 2px 5px,
+    #141414 5px 6px,
+    transparent 6px 8px,
+    #141414 8px 13px,
+    transparent 13px 15px,
+    #141414 15px 18px,
+    transparent 18px 22px
+  );
+}
+
+/* Dynamic Perforation & Progressive Cut Seam Overlay */
+.cutSeamSvg {
+  position: absolute;
+  left: 0;
+  height: 36px;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+
+/* Tiny Paper / Pixel Cut Fragments */
+.fleck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--pink);
+  border: 1px solid rgba(20, 20, 20, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.fleck[data-tone="ink"] {
+  background: var(--ink);
+  width: 3px;
+  height: 3px;
+}
+
+/* Mechanical SVG Scissors */
+.scissors {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(84px, 8.8vw, 134px);
+  aspect-ratio: 128 / 68;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  filter: drop-shadow(0 6px 10px rgba(20, 20, 20, 0.28));
+  will-change: transform, opacity;
+}
+
+.scissors svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@keyframes stamp {
+  from {
+    transform: translateY(6px) scale(0.96);
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 800px) {
+  .contact {
+    grid-template-columns: 100%;
+    gap: 15vw;
+  }
+
+  .contact > div {
+    min-width: 0;
+  }
+
+  .holder {
+    position: static;
+    margin: 0;
+    padding-bottom: 18px;
+  }
+
+  .ticket {
+    --notch: 13px;
+    --radius: 18px;
+    --rest: 4deg;
+    width: min(78vw, 380px);
+    font-size: 20px;
+  }
+
+  .ticketMain {
+    padding: 6vw 6vw 10vw;
+  }
+
+  .ticketMain:before {
+    font-size: 65vw;
+  }
+
+  .ticketTop {
+    margin-bottom: 7vw;
+  }
+
+  .ticketName {
+    font-size: 38px;
+  }
+
+  .ticketStub {
+    padding: 6vw;
+  }
+
+  .barcode {
+    height: 38px;
+  }
+
+  .scissors {
+    width: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact:has(form:focus-within) .ticket {
+    --rest: 4deg;
+  }
+
+  .ticket {
+    --rest: 4deg;
+  }
+}

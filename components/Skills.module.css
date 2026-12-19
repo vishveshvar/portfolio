@@ -1,0 +1,104 @@
+.skills {
+  position: relative;
+}
+.stage {
+  overflow: clip;
+  position: relative;
+  padding: var(--space) 0;
+}
+.stage svg {
+  display: none;
+}
+.stop {
+  text-align: center;
+  margin: 0 auto;
+  padding: 5vw 0;
+}
+.stop h2,
+.stop h3 {
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  font-size: min(9vw, 14svh);
+  line-height: 0.87;
+}
+.stop h2 {
+  font-size: min(14vw, 21svh);
+}
+.stop em {
+  font-style: normal;
+  color: var(--lime);
+}
+.stop:nth-child(2n) em {
+  color: var(--paper);
+}
+.stop:nth-child(2n) h3 {
+  color: var(--lime);
+}
+.stop p {
+  display: flex;
+  justify-content: center;
+  gap: 0.85em;
+  margin-top: clamp(18px, 2.4vw, 40px);
+  font-size: clamp(14px, 1.45vw, 30px);
+  letter-spacing: -0.025em;
+  font-weight: 550;
+  flex-wrap: wrap;
+}
+.stop span + span:before {
+  content: "✳";
+  color: var(--pink);
+  margin-right: 0.85em;
+}
+.skills[data-live] {
+  height: 480svh;
+}
+.skills[data-live] .stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding: 0;
+}
+.skills[data-live] svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.skills[data-live] .stop {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  padding: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (max-width: 719px) {
+  .skills[data-live] {
+    height: 380svh;
+  }
+  .stop {
+    padding: 10vw 0;
+  }
+  .stop h3 {
+    font-size: 10.7vw;
+  }
+  .stop h2 {
+    font-size: 15vw;
+  }
+  .stop p {
+    max-width: 90%;
+    margin-inline: auto;
+    gap: 0.45em;
+  }
+  .stop span + span:before {
+    margin-right: 0.45em;
+  }
+}
+@media (max-height: 479px) {
+  .stop h3 {
+    font-size: min(9vw, 18svh);
+  }
+}

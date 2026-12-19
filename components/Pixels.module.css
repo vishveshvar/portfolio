@@ -1,0 +1,40 @@
+.spark {
+  position: absolute;
+  pointer-events: none;
+  top: 0.65em;
+  right: 1.78em;
+  width: 0.68em;
+  aspect-ratio: 1;
+  opacity: 0;
+  background: currentColor;
+  clip-path: polygon(40% 0,60% 0,60% 25%,75% 25%,75% 40%,100% 40%,100% 60%,75% 60%,75% 75%,60% 75%,60% 100%,40% 100%,40% 75%,25% 75%,25% 60%,0 60%,0 40%,25% 40%,25% 25%,40% 25%);
+}
+.next, .previous {
+  display: block;
+  width: 18px;
+  height: 14px;
+  margin: auto;
+  background: currentColor;
+  clip-path: polygon(0 43%,55.56% 43%,55.56% 29%,44.44% 29%,44.44% 14%,33.33% 14%,33.33% 0,55.56% 0,55.56% 14%,66.67% 14%,66.67% 29%,77.78% 29%,77.78% 43%,100% 43%,100% 57%,77.78% 57%,77.78% 71%,66.67% 71%,66.67% 86%,55.56% 86%,55.56% 100%,33.33% 100%,33.33% 86%,44.44% 86%,44.44% 71%,55.56% 71%,55.56% 57%,0 57%);
+}
+.previous { scale: -1 1; }
+@media (prefers-reduced-motion: no-preference) {
+  button:enabled:is(:active,:focus-visible) :is(.next,.previous) {
+    animation: nudge 320ms var(--ease);
+  }
+  a:is(:focus-visible,:active) .spark {
+    animation: flicker 360ms var(--ease);
+  }
+  @media (hover: hover) {
+    a:hover .spark { animation: flicker 360ms var(--ease); }
+    button:enabled:hover :is(.next,.previous) { animation: nudge 320ms var(--ease); }
+  }
+}
+@keyframes nudge {
+  45% { transform: translateX(4px); }
+}
+@keyframes flicker {
+  0% { transform: translateY(4px) scale(0.4); }
+  42% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-8px) scale(1.2); }
+}

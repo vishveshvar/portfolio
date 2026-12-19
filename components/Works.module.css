@@ -1,0 +1,332 @@
+.works {
+  position: relative;
+  isolation: isolate;
+}
+.stage {
+  padding: var(--space) 0;
+  position: relative;
+  overflow: clip;
+}
+.stage h2 {
+  font-size: 11.45vw;
+  white-space: nowrap;
+  text-align: center;
+  letter-spacing: -0.08em;
+}
+.rail {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 2vw;
+  padding: 8px var(--edge);
+  scroll-padding: var(--edge);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-top: -3vw;
+  scroll-behavior: smooth;
+}
+.rail button {
+  flex: 0 0 min(82vw, max(280px, 54svh));
+  scroll-snap-align: center;
+  min-width: 0;
+  text-align: left;
+  transition: none;
+}
+.window,
+.window > span {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.window {
+  background: var(--ink);
+}
+.window :is(img, svg) {
+  transition: transform 0.48s var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .rail button:is(:hover, :focus-visible) :is(img, svg) {
+    transform: scale(1.065) rotate(-2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    scroll-behavior: auto;
+  }
+}
+.window small,
+.window strong {
+  position: absolute;
+  left: 0;
+  padding: 0.45em 0.75em;
+  background: var(--ink);
+  color: var(--paper);
+}
+.window small {
+  top: 0;
+}
+.window strong {
+  bottom: 0;
+  max-width: 95%;
+  overflow-wrap: anywhere;
+  font-size: clamp(19px, 2.1vw, 46px);
+  letter-spacing: -0.055em;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.rail button:is(:hover, :focus-visible) strong {
+  background: var(--lime);
+  color: var(--ink);
+}
+.wave,
+.type,
+.aster,
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  transition: border-radius 0.45s var(--ease);
+}
+.wave {
+  background: #4642eb;
+  color: var(--paper);
+}
+.type {
+  background: var(--lime);
+  fill: var(--ink);
+  font-size: 172px;
+  letter-spacing: -0.08em;
+}
+.aster {
+  background: var(--pink);
+  padding: 6%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  padding: 24px var(--edge) 0;
+  gap: 10px;
+}
+.controls button,
+.close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 24px;
+}
+.controls .all,
+.back {
+  width: auto;
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    700 14px "Courier New",
+    monospace;
+  text-transform: uppercase;
+  border-radius: 0;
+  padding: 0 1.2em;
+  margin-right: auto;
+}
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.controls button:enabled:hover,
+.close:hover,
+.back:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+.controls .all:focus-visible,
+.back:focus-visible {
+  outline-color: var(--pink);
+}
+@media (min-width: 960px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .works {
+    height: 205svh;
+  }
+  .stage {
+    height: 100svh;
+    position: sticky;
+    top: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+  .stage h2 {
+    position: absolute;
+    top: 9%;
+    font-size: clamp(18vw, 29svh, 24vw);
+    line-height: 1;
+  }
+  .rail {
+    width: max-content;
+    min-width: 100%;
+    justify-content: center;
+    overflow: visible;
+    flex: none;
+    padding: 0 8vw;
+    gap: 1.2vw;
+    align-items: flex-end;
+    margin: 16svh 0 0;
+    scroll-snap-type: none;
+  }
+  .rail button {
+    flex: none;
+    width: min(34vw, 44svh);
+  }
+  .rail button:nth-child(3n + 2) {
+    width: min(39vw, 51svh);
+  }
+  .rail button:nth-child(3n) {
+    width: min(32vw, 40svh);
+    margin-bottom: 4svh;
+  }
+  .controls {
+    position: absolute;
+    bottom: 5%;
+    padding-top: 0;
+  }
+  .controls button:not(.all) {
+    display: none;
+  }
+  .controls .all {
+    height: 50px;
+    padding: 0 2em;
+  }
+}
+@media (max-width: 600px) {
+  .stage h2 {
+    font-size: 18vw;
+    white-space: normal;
+    text-align: left;
+    padding-left: 4vw;
+    line-height: 0.81;
+  }
+  .rail {
+    margin-top: -5vw;
+    gap: 4vw;
+  }
+}
+.dialog {
+  margin: auto;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  width: min(94vw, 1080px);
+  max-height: 90svh;
+}
+.dialog[open] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.dialog::backdrop {
+  background: #000c;
+}
+.close {
+  position: absolute;
+  top: 14px;
+  z-index: 2;
+  right: 14px;
+  background: var(--ink);
+}
+.description {
+  padding: 68px 9% 36px;
+  display: grid;
+  gap: 1em;
+}
+.description h3 {
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+.description label {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.description input {
+  accent-color: var(--lime);
+  min-width: 0;
+  flex: 1;
+  background: #333;
+  padding: 0.35em;
+}
+
+.dialog {
+  overscroll-behavior: contain;
+}
+.dialog[open] {
+  animation: unfold 0.45s var(--ease);
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(48% 0);
+    transform: scale(0.94);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+.media {
+  width: 100%;
+  height: auto;
+}
+.back {
+  grid-column: 1/-1;
+  padding: 1em;
+}
+.index {
+  grid-column: 1/-1;
+  padding: 5vw;
+}
+.index h3 {
+  font-size: clamp(36px, 6vw, 84px);
+  letter-spacing: -0.06em;
+  margin-bottom: 0.5em;
+}
+.index button {
+  display: flex;
+  gap: 1em;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  text-align: left;
+  font-size: clamp(20px, 3vw, 50px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  padding: 0.5em 0;
+  overflow-wrap: anywhere;
+}
+.index span {
+  margin-left: auto;
+}
+.index button:hover {
+  color: var(--lime);
+}
+@media (max-width: 700px) {
+  .dialog[open] {
+    grid-template-columns: 100%;
+  }
+  .description {
+    padding: 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    scroll-behavior: auto;
+  }
+  .rail button:is(:hover, :focus-visible) :is(img, svg) {
+    transform: none;
+  }
+}
